@@ -1,0 +1,27 @@
+# Honeypot: fake services on the Docker LXC (LAN only, never forwarded to the internet).
+# Nothing legitimate uses these services, so any connection is an alert sent to ntfy by the relay.
+# Which services and ports are live lives in opencanary.conf, which is gitignored on purpose.
+# Start from opencanary.conf.example. Host networking so alerts show the real source address.
+services:
+  opencanary:
+    image: thinkst/opencanary:latest
+    container_name: opencanary
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./opencanary.conf:/root/.opencanary.conf:ro   # private, not in git
+      - ./logs:/var/log/opencanary
+    mem_limit: 256m
+
+  honeypot-relay:
+    image: python:3.12-alpine
+    container_name: honeypot-relay
+    restart: unless-stopped
+    command: ["python", "-u", "/app/relay.py"]
+    env_file: .env          # NTFY_URL, NTFY_TOPIC, NTFY_TOKEN (gitignored), optional IGNORE_IPS
+    environment:
+      TZ: America/New_York
+    volumes:
+      - ./relay.py:/app/relay.py:ro
+      - ./logs:/var/log/opencanary:ro
+    mem_limit: 64m

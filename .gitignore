@@ -16,3 +16,6 @@ jarvis/ts-state/
 ntfy/data/
 hockeyscouting/repo/
 hockeyscouting/data/
+honeypot/logs/
+# honeypot layout stays private: which services/ports are live is the whole trick
+honeypot/opencanary.conf
