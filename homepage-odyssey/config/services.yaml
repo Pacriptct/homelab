@@ -1,42 +1,70 @@
+---
+# Docker LXC (CT 100) = 192.168.68.58. Reached over Tailscale via the subnet router.
+
 - Infrastructure:
     - Proxmox:
         href: https://100.x.y.z:8006
-        description: Hypervisor
+        description: Hypervisor · odyssey
         icon: proxmox.png
+        siteMonitor: https://100.x.y.z:8006
 
     - Portainer:
-        href: https://192.168.254.48:9443
-        description: Docker Management
+        href: https://192.168.68.58:9443
+        description: Docker management
         icon: portainer.png
+        server: odyssey-docker
+        container: portainer
 
     - Dockge:
-        href: http://192.168.254.48:5001
-        description: Compose Manager
+        href: http://192.168.68.58:5001
+        description: Compose stacks
         icon: dockge.png
-
-    - Homepage:
-        href: http://192.168.254.48:3000
-        description: Dashboard
-        icon: homepage.png
+        server: odyssey-docker
+        container: dockge
 
     - Uptime Kuma:
-        href: http://192.168.254.48:3001
-        description: Monitoring
+        href: http://192.168.68.58:3001
+        description: Uptime monitoring
         icon: uptime-kuma.png
+        server: odyssey-docker
+        container: uptime-kuma
 
-- Network:
+- Network & Security:
     - AdGuard Home:
-        href: http://192.168.254.48:3002/login.html
-        description: DNS Filtering
+        href: http://192.168.68.58:3002
+        description: Network DNS & ad blocking
         icon: adguard-home.png
+        server: odyssey-docker
+        container: adguard
+        widget:
+          type: adguard
+          url: http://192.168.68.58:3002
+          username: admin
+          password: "{{HOMEPAGE_VAR_ADGUARD_PASSWORD}}"
+
+    - Vaultwarden:
+        href: http://192.168.68.58:8080
+        description: Password manager
+        icon: vaultwarden.png
+        server: odyssey-docker
+        container: vaultwarden
 
     - Tailscale:
         href: https://login.tailscale.com/admin/machines
-        description: VPN Network
+        description: VPN · machines
         icon: tailscale.png
 
-- Development:
-    - Odyssey GitHub:
-        href: https://github.com/Pacriptct
-        description: Roblox Development
-        icon: github.png
+- Apps:
+    - LifeOS:
+        href: http://192.168.68.58:3010
+        description: LifeOS
+        icon: mdi-calendar-check
+        server: odyssey-docker
+        container: lifeos-lifeos-1
+
+    - Homepage:
+        href: http://192.168.68.58:3000
+        description: This dashboard
+        icon: homepage.png
+        server: odyssey-docker
+        container: homepage

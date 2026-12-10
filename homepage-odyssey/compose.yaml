@@ -8,7 +8,8 @@ services:
     volumes:
       - ./config:/app/config
       - /var/run/docker.sock:/var/run/docker.sock:ro
+    env_file: .env
     environment:
       PUID: 0
       PGID: 0
-      HOMEPAGE_ALLOWED_HOSTS: 192.168.254.48:3000
+      HOMEPAGE_ALLOWED_HOSTS: 192.168.68.58:3000,localhost:3000,127.0.0.1:3000

@@ -1,0 +1,3 @@
+/* Slightly tighter, rounder cards */
+.service-card { border-radius: 0.75rem; }
+#information-widgets { padding-bottom: 0.5rem; }

@@ -1,18 +1,24 @@
 ---
-# For configuration options and examples, please see:
-# https://gethomepage.dev/configs/bookmarks
+- Dev:
+    - GitHub:
+        - icon: github.png
+          href: https://github.com/Pacriptct
+    - Roblox Creator Hub:
+        - icon: mdi-gamepad-variant
+          href: https://create.roblox.com/dashboard/creations
 
-- Developer:
-    - Github:
-        - abbr: GH
-          href: https://github.com/
+- Homelab docs:
+    - Homepage docs:
+        - icon: homepage.png
+          href: https://gethomepage.dev
+    - Proxmox docs:
+        - icon: proxmox.png
+          href: https://pve.proxmox.com/pve-docs/
 
-- Social:
-    - Reddit:
-        - abbr: RE
-          href: https://reddit.com/
-
-- Entertainment:
+- Personal:
     - YouTube:
-        - abbr: YT
+        - icon: youtube.png
           href: https://youtube.com/
+    - Reddit:
+        - icon: reddit.png
+          href: https://reddit.com/

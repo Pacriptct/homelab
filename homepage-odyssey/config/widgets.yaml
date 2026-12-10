@@ -1,11 +1,10 @@
+---
 - resources:
+    label: CT 100
     cpu: true
     memory: true
     disk: /
-
-- search:
-    provider: google
-    target: _blank
+    uptime: true
 
 - datetime:
     locale: en-US
@@ -13,6 +12,7 @@
     format:
       dateStyle: full
       timeStyle: short
+
 - openmeteo:
     label: Heath
     latitude: 40.0228
@@ -20,3 +20,7 @@
     timezone: America/New_York
     units: imperial
     cache: 5
+
+- search:
+    provider: google
+    target: _blank
