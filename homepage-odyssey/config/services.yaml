@@ -55,13 +55,6 @@
         icon: tailscale.png
 
 - Apps:
-    - LifeOS:
-        href: http://192.168.68.58:3010
-        description: LifeOS
-        icon: mdi-calendar-check
-        server: odyssey-docker
-        container: lifeos-lifeos-1
-
     - Homepage:
         href: http://192.168.68.58:3000
         description: This dashboard
