@@ -1,16 +1,12 @@
 ---
-- resources:
-    label: CT 100
-    cpu: true
-    memory: true
-    disk: /
-    uptime: true
+- greeting:
+    text_size: 2xl
+    text: Welcome back, Pac
 
 - datetime:
-    locale: en-US
-    text_size: xl
+    text_size: md
     format:
-      dateStyle: full
+      dateStyle: long
       timeStyle: short
 
 - openmeteo:
@@ -21,6 +17,16 @@
     units: imperial
     cache: 5
 
+- resources:
+    label: Docker LXC
+    cpu: true
+    memory: true
+    disk: /
+    uptime: true
+    expanded: true
+
 - search:
     provider: google
+    focus: true
+    showSearchSuggestions: true
     target: _blank

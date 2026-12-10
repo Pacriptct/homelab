@@ -1,12 +1,14 @@
 ---
-title: Odyssey Homelab
+title: Odyssey
 favicon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/proxmox.png
 theme: dark
 color: slate
-headerStyle: clean
+headerStyle: boxedWidgets
 statusStyle: dot
 hideVersion: true
 useEqualHeights: true
+cardBlur: md
+fiveColumns: false
 target: _blank
 
 quicklaunch:
