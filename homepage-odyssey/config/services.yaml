@@ -43,7 +43,7 @@
           password: "{{HOMEPAGE_VAR_ADGUARD_PASSWORD}}"
 
     - Vaultwarden:
-        href: http://192.168.68.58:8080
+        href: https://vault.your-tailnet.ts.net
         description: Password manager
         icon: vaultwarden.png
         server: odyssey-docker
