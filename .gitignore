@@ -12,3 +12,4 @@ vaultwarden/data/
 homepage-odyssey/config/logs/
 homepage-odyssey/config/*.broken
 vaultwarden/ts-state/
+jarvis/ts-state/

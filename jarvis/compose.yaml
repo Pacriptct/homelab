@@ -1,0 +1,17 @@
+# Tailscale front door for JARVIS (the app itself runs on CT 101, 192.168.68.122:7777).
+# Serves https://jarvis.<tailnet>.ts.net to the tailnet only (no Funnel) and passes
+# the Tailscale-User-Login header that JARVIS uses to check who you are.
+services:
+  jarvis-ts:
+    image: tailscale/tailscale:latest
+    container_name: jarvis-ts
+    hostname: jarvis
+    restart: unless-stopped
+    environment:
+      TS_AUTHKEY: ${TS_AUTHKEY}
+      TS_STATE_DIR: /var/lib/tailscale
+      TS_SERVE_CONFIG: /config/serve.json
+      TS_USERSPACE: "true"
+    volumes:
+      - ./ts-state:/var/lib/tailscale
+      - ./ts-config:/config:ro
