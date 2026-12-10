@@ -3,18 +3,30 @@ services:
     image: vaultwarden/server:latest
     container_name: vaultwarden
     restart: unless-stopped
-
     ports:
-      - "8080:80"
-
+      - "8080:80"   # LAN fallback; real access is https://vault.<tailnet>.ts.net
     volumes:
       - ./data:/data
-
     environment:
+      DOMAIN: ${VAULT_DOMAIN}
       WEBSOCKET_ENABLED: "true"
-      SIGNUPS_ALLOWED: "true"
-
-      # We'll enable the admin page after the first login
-
+      SIGNUPS_ALLOWED: ${SIGNUPS_ALLOWED:-false}
     security_opt:
       - no-new-privileges:true
+
+  # Tailscale sidecar: joins the tailnet as "vault" and serves HTTPS (tailnet only, no Funnel)
+  vault-ts:
+    image: tailscale/tailscale:latest
+    container_name: vaultwarden-ts
+    hostname: vault
+    restart: unless-stopped
+    environment:
+      TS_AUTHKEY: ${TS_AUTHKEY}
+      TS_STATE_DIR: /var/lib/tailscale
+      TS_SERVE_CONFIG: /config/serve.json
+      TS_USERSPACE: "true"
+    volumes:
+      - ./ts-state:/var/lib/tailscale
+      - ./ts-config:/config:ro
+    depends_on:
+      - vaultwarden
