@@ -1,0 +1,29 @@
+# Push notifications for the homelab (daily checks, alerts, ARGUS).
+# LAN/Tailscale only (reached via the subnet router). Nothing is published to the internet.
+# For iPhone background delivery, ntfy.sh relays a bare "poll" ping (message id only);
+# the phone then fetches the real message from this server.
+services:
+  ntfy:
+    image: binwiederhier/ntfy:latest
+    container_name: ntfy
+    command: serve
+    restart: unless-stopped
+    ports:
+      - "8090:80"
+    environment:
+      TZ: America/New_York
+      NTFY_BASE_URL: http://192.168.68.58:8090
+      NTFY_UPSTREAM_BASE_URL: https://ntfy.sh
+      NTFY_CACHE_FILE: /var/lib/ntfy/cache.db
+      NTFY_CACHE_DURATION: 72h
+      NTFY_AUTH_FILE: /var/lib/ntfy/auth.db
+      NTFY_AUTH_DEFAULT_ACCESS: deny-all
+      NTFY_ENABLE_LOGIN: "true"
+      NTFY_ATTACHMENT_CACHE_DIR: /var/lib/ntfy/attachments
+    volumes:
+      - ./data:/var/lib/ntfy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --tries=1 http://localhost:80/v1/health -O - | grep -Eq \"healthy.: *true\""]
+      interval: 60s
+      timeout: 5s
+      retries: 3
