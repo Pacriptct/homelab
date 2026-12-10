@@ -1,0 +1,22 @@
+- resources:
+    cpu: true
+    memory: true
+    disk: /
+
+- search:
+    provider: google
+    target: _blank
+
+- datetime:
+    locale: en-US
+    text_size: xl
+    format:
+      dateStyle: full
+      timeStyle: short
+- openmeteo:
+    label: Heath
+    latitude: 40.0228
+    longitude: -82.4446
+    timezone: America/New_York
+    units: imperial
+    cache: 5

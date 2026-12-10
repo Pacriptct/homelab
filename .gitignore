@@ -1,0 +1,13 @@
+# secrets
+.env
+*.env
+!.env.example
+# app data / state (backed up via Proxmox, not git)
+adguard/conf/
+adguard/work/
+dockge/data/
+portainer/data/
+uptime-kuma-odyssey/data/
+vaultwarden/data/
+homepage-odyssey/config/logs/
+homepage-odyssey/config/*.broken

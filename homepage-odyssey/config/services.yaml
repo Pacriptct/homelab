@@ -1,0 +1,42 @@
+- Infrastructure:
+    - Proxmox:
+        href: https://100.x.y.z:8006
+        description: Hypervisor
+        icon: proxmox.png
+
+    - Portainer:
+        href: https://192.168.254.48:9443
+        description: Docker Management
+        icon: portainer.png
+
+    - Dockge:
+        href: http://192.168.254.48:5001
+        description: Compose Manager
+        icon: dockge.png
+
+    - Homepage:
+        href: http://192.168.254.48:3000
+        description: Dashboard
+        icon: homepage.png
+
+    - Uptime Kuma:
+        href: http://192.168.254.48:3001
+        description: Monitoring
+        icon: uptime-kuma.png
+
+- Network:
+    - AdGuard Home:
+        href: http://192.168.254.48:3002/login.html
+        description: DNS Filtering
+        icon: adguard-home.png
+
+    - Tailscale:
+        href: https://login.tailscale.com/admin/machines
+        description: VPN Network
+        icon: tailscale.png
+
+- Development:
+    - Odyssey GitHub:
+        href: https://github.com/Pacriptct
+        description: Roblox Development
+        icon: github.png
